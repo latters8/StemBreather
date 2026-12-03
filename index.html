@@ -99,6 +99,10 @@
     .nav-links a { transition: color .18s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--mint-bright); }
     .nav-download { color: var(--mint-bright) !important; }
+    .language-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--border); border-radius: 9px; }
+    .language-button { min-width: 35px; padding: 5px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 800; cursor: pointer; }
+    .language-button[aria-pressed="true"] { background: rgba(114, 237, 178, .14); color: var(--mint-bright); }
+    .language-button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
     .menu-toggle { display: none; }
 
     .hero {
@@ -238,6 +242,7 @@
       .nav-links { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 15px; border-bottom: 1px solid var(--border); background: rgba(7,19,17,.98); }
       .nav-links.is-open { display: flex; flex-direction: column; }
       .nav-links a { padding: 11px 0; }
+      .language-switch { align-self: flex-start; margin-top: 8px; }
       .hero { padding: 59px 0 55px; }
       h1 { font-size: clamp(40px, 11vw, 56px); }
       .hero-copy { font-size: 14px; }
@@ -265,8 +270,8 @@
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/114850936" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <header class="topbar">
-    <nav class="nav wrap" aria-label="Основная навигация">
-      <a class="brand" href="#" aria-label="StemBreather — на главную">
+    <nav class="nav wrap" aria-label="Основная навигация" data-i18n-aria="navLabel">
+      <a class="brand" href="#" aria-label="StemBreather — на главную" data-i18n-aria="homeLabel">
         <img src="icon-mark.png" alt="">
         <span>Stem</span>Breather
       </a>
@@ -274,9 +279,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="#features">Возможности</a>
-        <a href="#how-it-works">Как работает</a>
-        <a class="nav-download" href="#download">Скачать</a>
+        <a href="#features" data-i18n="navFeatures">Возможности</a>
+        <a href="#how-it-works" data-i18n="navWorkflow">Как работает</a>
+        <a class="nav-download" href="#download" data-i18n="navDownload">Скачать</a>
+        <div class="language-switch" role="group" aria-label="Язык" data-i18n-aria="languageLabel">
+          <button class="language-button" type="button" data-language="ru" aria-pressed="true">RU</button>
+          <button class="language-button" type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </nav>
   </header>
@@ -285,33 +294,33 @@
     <section class="hero">
       <div class="hero-grid wrap">
         <div>
-          <div class="eyebrow">Работа с гитарным аудио</div>
-          <h1>Услышьте<br>каждую <em>дорожку.</em></h1>
-          <p class="hero-copy">StemBreather отделяет инструменты друг от друга, помогает разобрать ноты и собрать свой микс — в одном приложении для Windows.</p>
+          <div class="eyebrow" data-i18n="heroEyebrow">Работа с гитарным аудио</div>
+          <h1><span data-i18n="heroTitleFirst">Услышьте</span><br><span data-i18n="heroTitleSecond">каждую</span> <em data-i18n="heroTitleAccent">дорожку.</em></h1>
+          <p class="hero-copy" data-i18n="heroCopy">StemBreather отделяет инструменты друг от друга, помогает разобрать ноты и собрать свой микс — в одном приложении для Windows.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#download">
-              Скачать для Windows
+              <span data-i18n="downloadWindows">Скачать для Windows</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v3h16v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="button button-quiet" href="#features">Посмотреть возможности <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#features"><span data-i18n="exploreFeatures">Посмотреть возможности</span> <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-note">
-            <span>Windows</span>
-            <span>Русский и английский</span>
-            <span>Без интернета после установки</span>
+            <span data-i18n="windows">Windows</span>
+            <span data-i18n="languages">Русский и английский</span>
+            <span data-i18n="offline">Без интернета после установки</span>
           </div>
         </div>
         <div class="product-shot">
-          <div class="shot-label"><span>StemBreather · рабочая область</span><span>v2.0</span></div>
-          <img src="screen-backing.png" alt="Окно StemBreather со списком аудиостемов, микшером и инструментами обработки">
-          <div class="shot-caption">Разделите запись, прослушайте дорожки и настройте микс.</div>
+          <div class="shot-label"><span data-i18n="shotTitle">StemBreather · рабочая область</span><span>v2.0</span></div>
+          <img src="screen-backing.png" alt="Окно StemBreather со списком аудиостемов, микшером и инструментами обработки" data-i18n-alt="screenshotAlt">
+          <div class="shot-caption" data-i18n="shotCaption">Разделите запись, прослушайте дорожки и настройте микс.</div>
         </div>
       </div>
     </section>
 
-    <div class="strip" aria-label="Поддерживаемые форматы и функции">
+    <div class="strip" aria-label="Поддерживаемые форматы и функции" data-i18n-aria="formatsLabel">
       <div class="strip-inner wrap">
-        <span class="strip-label">Для работы с аудио и MIDI</span>
+        <span class="strip-label" data-i18n="formatsTitle">Для работы с аудио и MIDI</span>
         <div class="strip-items">
           <span class="pill">WAV · MP3 · FLAC</span>
           <span class="pill">OGG · M4A · AAC</span>
@@ -324,40 +333,40 @@
     <section class="section" id="features">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-kicker">Возможности</span>
-          <h2>От записи до готового микса.</h2>
-          <p>Инструменты для разбора, практики и обработки собраны в одном понятном рабочем пространстве.</p>
+          <span class="section-kicker" data-i18n="featuresEyebrow">Возможности</span>
+          <h2 data-i18n="featuresTitle">От записи до готового микса.</h2>
+          <p data-i18n="featuresIntro">Инструменты для разбора, практики и обработки собраны в одном понятном рабочем пространстве.</p>
         </div>
         <div class="feature-grid">
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m4-10v14m4-17v20m4-14v8m4-11v14"/></svg></div>
-            <h3>Разделение на стемы</h3>
-            <p>Разложите запись на отдельные дорожки — например, вокал, ударные, бас, гитару и остальные инструменты. Выбирайте режим на 4 или 6 частей.</p>
+            <h3 data-i18n="featureStemsTitle">Разделение на стемы</h3>
+            <p data-i18n="featureStemsCopy">Разложите запись на отдельные дорожки — например, вокал, ударные, бас, гитару и остальные инструменты. Выбирайте режим на 4 или 6 частей.</p>
           </article>
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.6 2-3.5 2S2 19.1 2 18s1.6-2 3.5-2S9 16.9 9 18Zm12-2c0 1.1-1.6 2-3.5 2S14 17.1 14 16s1.6-2 3.5-2 3.5.9 3.5 2Z"/></svg></div>
-            <h3>Ноты и табулатура</h3>
-            <p>Распознайте ноты из аудио в MIDI, прослушайте дорожки и постройте гитарную табулатуру с раскладкой по струнам и ладам.</p>
+            <h3 data-i18n="featureTabsTitle">Ноты и табулатура</h3>
+            <p data-i18n="featureTabsCopy">Распознайте ноты из аудио в MIDI, прослушайте дорожки и постройте гитарную табулатуру с раскладкой по струнам и ладам.</p>
           </article>
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6m-5 0v6"/></svg></div>
-            <h3>Микшер и экспорт</h3>
-            <p>Меняйте громкость отдельных стемов, настраивайте трёхполосный эквалайзер и ограничитель пиков, чтобы экспортировать свой микс.</p>
+            <h3 data-i18n="featureMixerTitle">Микшер и экспорт</h3>
+            <p data-i18n="featureMixerCopy">Меняйте громкость отдельных стемов, настраивайте трёхполосный эквалайзер и ограничитель пиков, чтобы экспортировать свой микс.</p>
           </article>
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-5-4a5 5 0 0 0 10 0V7a5 5 0 0 0-10 0v10ZM5 11v2m14-2v2"/></svg></div>
-            <h3>Караоке и Guitar Backing</h3>
-            <p>Подготовьте версию без вокала для караоке или уберите гитару из композиции, чтобы сыграть свою партию поверх оригинала.</p>
+            <h3 data-i18n="featureBackingTitle">Караоке и Guitar Backing</h3>
+            <p data-i18n="featureBackingCopy">Подготовьте версию без вокала для караоке или уберите гитару из композиции, чтобы сыграть свою партию поверх оригинала.</p>
           </article>
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-7 4 14 3-10 2 5h4"/></svg></div>
-            <h3>Плеер и нормализация</h3>
-            <p>Прослушивайте исходник и отдельные дорожки, перемещайтесь по форме волны и выравнивайте громкость до обработки.</p>
+            <h3 data-i18n="featurePlayerTitle">Плеер и нормализация</h3>
+            <p data-i18n="featurePlayerCopy">Прослушивайте исходник и отдельные дорожки, перемещайтесь по форме волны и выравнивайте громкость до обработки.</p>
           </article>
           <article class="feature">
             <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16M4 20h16M8 4v2m8 3v2m-5 3v2m4 3v2"/></svg></div>
-            <h3>Настройки разделения</h3>
-            <p>Выбирайте модель и баланс скорости с точностью. Модели входят в установщик — после установки для обработки не нужен интернет.</p>
+            <h3 data-i18n="featureModelsTitle">Настройки разделения</h3>
+            <p data-i18n="featureModelsCopy">Выбирайте модель и баланс скорости с точностью. Модели входят в установщик — после установки для обработки не нужен интернет.</p>
           </article>
         </div>
       </div>
@@ -366,24 +375,24 @@
     <section class="section workflow" id="how-it-works">
       <div class="wrap">
         <div class="section-head">
-          <span class="section-kicker">Простой рабочий процесс</span>
-          <h2>Ваша запись. Ваш разбор.</h2>
+          <span class="section-kicker" data-i18n="workflowEyebrow">Простой рабочий процесс</span>
+          <h2 data-i18n="workflowTitle">Ваша запись. Ваш разбор.</h2>
         </div>
         <div class="workflow-grid">
           <article class="step">
-            <span class="step-number">01 / ИСХОДНИК</span>
-            <h3>Откройте аудиофайл</h3>
-            <p>Перетащите файл в окно или выберите его на компьютере. Поддерживаются популярные аудиоформаты.</p>
+            <span class="step-number" data-i18n="stepOne">01 / ИСХОДНИК</span>
+            <h3 data-i18n="stepOneTitle">Откройте аудиофайл</h3>
+            <p data-i18n="stepOneCopy">Перетащите файл в окно или выберите его на компьютере. Поддерживаются популярные аудиоформаты.</p>
           </article>
           <article class="step">
-            <span class="step-number">02 / ОБРАБОТКА</span>
-            <h3>Выберите, что нужно</h3>
-            <p>Разделите трек на стемы, распознайте ноты, соберите караоке или дорожку без гитары.</p>
+            <span class="step-number" data-i18n="stepTwo">02 / ОБРАБОТКА</span>
+            <h3 data-i18n="stepTwoTitle">Выберите, что нужно</h3>
+            <p data-i18n="stepTwoCopy">Разделите трек на стемы, распознайте ноты, соберите караоке или дорожку без гитары.</p>
           </article>
           <article class="step">
-            <span class="step-number">03 / РЕЗУЛЬТАТ</span>
-            <h3>Слушайте и экспортируйте</h3>
-            <p>Настройте дорожки в микшере, постройте табулатуру и сохраните результат в папку проекта.</p>
+            <span class="step-number" data-i18n="stepThree">03 / РЕЗУЛЬТАТ</span>
+            <h3 data-i18n="stepThreeTitle">Слушайте и экспортируйте</h3>
+            <p data-i18n="stepThreeCopy">Настройте дорожки в микшере, постройте табулатуру и сохраните результат в папку проекта.</p>
           </article>
         </div>
       </div>
@@ -392,13 +401,13 @@
     <section class="download" id="download">
       <div class="download-card wrap">
         <div>
-          <span class="section-kicker">StemBreather для Windows</span>
-          <h2>Готовы услышать запись по-новому?</h2>
+          <span class="section-kicker" data-i18n="downloadEyebrow">StemBreather для Windows</span>
+          <h2 data-i18n="downloadTitle">Готовы услышать запись по-новому?</h2>
                  </div>
         <div class="download-action">
           <!-- Замените эту заглушку на ссылку на установщик, когда он будет опубликован. -->
-          <button class="button button-quiet" type="button" disabled aria-describedby="download-status">Скачать exe-файл</button>
-          <small id="download-status">Ссылка на файл</small>
+          <button class="button button-quiet" type="button" disabled aria-describedby="download-status" data-i18n="downloadButton">Скачать exe-файл</button>
+          <small id="download-status" data-i18n="downloadStatus">Ссылка на файл</small>
         </div>
         <img class="download-mark" src="icon-mark.png" alt="" aria-hidden="true">
       </div>
@@ -407,37 +416,204 @@
 
   <footer class="footer">
     <div class="footer-inner wrap">
-      <a class="brand" href="#" aria-label="StemBreather — на главную">
+      <a class="brand" href="#" aria-label="StemBreather — на главную" data-i18n-aria="homeLabel">
         <img src="icon-mark.png" alt="">
         <span>Stem</span>Breather
       </a>
       <div class="footer-meta">
-        <span>Приложение для работы с записями</span>
-        <span>Для некоммерческого использования</span>
+        <span data-i18n="footerTagline">Приложение для работы с записями</span>
+        <span data-i18n="footerUse">Для некоммерческого использования</span>
         <span>© <span id="year">2026</span> StemBreather</span>
       </div>
     </div>
   </footer>
 
   <script>
+    const translations = {
+      ru: {
+        navLabel: "Основная навигация",
+        homeLabel: "StemBreather — на главную",
+        menuOpen: "Открыть меню",
+        menuClose: "Закрыть меню",
+        languageLabel: "Язык",
+        navFeatures: "Возможности",
+        navWorkflow: "Как работает",
+        navDownload: "Скачать",
+        heroEyebrow: "Работа с гитарным аудио",
+        heroTitleFirst: "Услышьте",
+        heroTitleSecond: "каждую",
+        heroTitleAccent: "дорожку.",
+        heroCopy: "StemBreather отделяет инструменты друг от друга, помогает разобрать ноты и собрать свой микс — в одном приложении для Windows.",
+        downloadWindows: "Скачать для Windows",
+        exploreFeatures: "Посмотреть возможности",
+        windows: "Windows",
+        languages: "Русский и английский",
+        offline: "Без интернета после установки",
+        shotTitle: "StemBreather · рабочая область",
+        screenshotAlt: "Окно StemBreather со списком аудиостемов, микшером и инструментами обработки",
+        shotCaption: "Разделите запись, прослушайте дорожки и настройте микс.",
+        formatsLabel: "Поддерживаемые форматы и функции",
+        formatsTitle: "Для работы с аудио и MIDI",
+        featuresEyebrow: "Возможности",
+        featuresTitle: "От записи до готового микса.",
+        featuresIntro: "Инструменты для разбора, практики и обработки собраны в одном понятном рабочем пространстве.",
+        featureStemsTitle: "Разделение на стемы",
+        featureStemsCopy: "Разложите запись на отдельные дорожки — например, вокал, ударные, бас, гитару и остальные инструменты. Выбирайте режим на 4 или 6 частей.",
+        featureTabsTitle: "Ноты и табулатура",
+        featureTabsCopy: "Распознайте ноты из аудио в MIDI, прослушайте дорожки и постройте гитарную табулатуру с раскладкой по струнам и ладам.",
+        featureMixerTitle: "Микшер и экспорт",
+        featureMixerCopy: "Меняйте громкость отдельных стемов, настраивайте трёхполосный эквалайзер и ограничитель пиков, чтобы экспортировать свой микс.",
+        featureBackingTitle: "Караоке и Guitar Backing",
+        featureBackingCopy: "Подготовьте версию без вокала для караоке или уберите гитару из композиции, чтобы сыграть свою партию поверх оригинала.",
+        featurePlayerTitle: "Плеер и нормализация",
+        featurePlayerCopy: "Прослушивайте исходник и отдельные дорожки, перемещайтесь по форме волны и выравнивайте громкость до обработки.",
+        featureModelsTitle: "Настройки разделения",
+        featureModelsCopy: "Выбирайте модель и баланс скорости с точностью. Модели входят в установщик — после установки для обработки не нужен интернет.",
+        workflowEyebrow: "Простой рабочий процесс",
+        workflowTitle: "Ваша запись. Ваш разбор.",
+        stepOne: "01 / ИСХОДНИК",
+        stepOneTitle: "Откройте аудиофайл",
+        stepOneCopy: "Перетащите файл в окно или выберите его на компьютере. Поддерживаются популярные аудиоформаты.",
+        stepTwo: "02 / ОБРАБОТКА",
+        stepTwoTitle: "Выберите, что нужно",
+        stepTwoCopy: "Разделите трек на стемы, распознайте ноты, соберите караоке или дорожку без гитары.",
+        stepThree: "03 / РЕЗУЛЬТАТ",
+        stepThreeTitle: "Слушайте и экспортируйте",
+        stepThreeCopy: "Настройте дорожки в микшере, постройте табулатуру и сохраните результат в папку проекта.",
+        downloadEyebrow: "StemBreather для Windows",
+        downloadTitle: "Готовы услышать запись по-новому?",
+        downloadButton: "Скачать exe-файл",
+        downloadStatus: "Ссылка на файл",
+        footerTagline: "Приложение для работы с записями",
+        footerUse: "Для некоммерческого использования",
+        metaTitle: "StemBreather — стемы, MIDI и табулатуры из аудио",
+        metaDescription: "Разделяйте аудио на стемы, распознавайте ноты в MIDI, стройте гитарные табулатуры и создавайте караоке или минус-гитару с StemBreather для Windows.",
+        ogDescription: "Разделяйте аудио на стемы, распознавайте ноты, стройте табулатуры и собирайте миксы в приложении для Windows.",
+        ogLocale: "ru_RU"
+      },
+      en: {
+        navLabel: "Main navigation",
+        homeLabel: "StemBreather — home",
+        menuOpen: "Open menu",
+        menuClose: "Close menu",
+        languageLabel: "Language",
+        navFeatures: "Features",
+        navWorkflow: "How it works",
+        navDownload: "Download",
+        heroEyebrow: "Tools for guitar audio",
+        heroTitleFirst: "Hear",
+        heroTitleSecond: "every",
+        heroTitleAccent: "track.",
+        heroCopy: "StemBreather separates instruments in a recording, helps you work out the notes, and build your own mix — all in one Windows app.",
+        downloadWindows: "Download for Windows",
+        exploreFeatures: "Explore features",
+        windows: "Windows",
+        languages: "English and Russian",
+        offline: "Works offline after installation",
+        shotTitle: "StemBreather · workspace",
+        screenshotAlt: "StemBreather window showing separated audio tracks, a mixer, and audio processing tools",
+        shotCaption: "Separate a recording, preview its tracks, and shape the mix.",
+        formatsLabel: "Supported formats and features",
+        formatsTitle: "For audio and MIDI",
+        featuresEyebrow: "Features",
+        featuresTitle: "From recording to finished mix.",
+        featuresIntro: "Tools for learning, practice, and audio processing — together in one clear workspace.",
+        featureStemsTitle: "Separate audio into stems",
+        featureStemsCopy: "Split a recording into individual tracks, such as vocals, drums, bass, guitar, and other instruments. Choose a 4- or 6-stem mode.",
+        featureTabsTitle: "Notes and tablature",
+        featureTabsCopy: "Transcribe notes from audio to MIDI, preview tracks, and create guitar tablature with notes placed on strings and frets.",
+        featureMixerTitle: "Mixer and export",
+        featureMixerCopy: "Adjust individual stem levels, use a 3-band equalizer and peak limiter, then export your mix.",
+        featureBackingTitle: "Karaoke and Guitar Backing",
+        featureBackingCopy: "Create a version without vocals for karaoke, or remove the guitar part so you can play along with the original.",
+        featurePlayerTitle: "Player and normalization",
+        featurePlayerCopy: "Preview the original audio and individual stems, seek along the waveform, and normalize volume before processing.",
+        featureModelsTitle: "Separation settings",
+        featureModelsCopy: "Choose a model and balance speed against accuracy. Models are included in the installer, so processing works offline after installation.",
+        workflowEyebrow: "A simple workflow",
+        workflowTitle: "Your recording. Your take.",
+        stepOne: "01 / SOURCE",
+        stepOneTitle: "Open an audio file",
+        stepOneCopy: "Drop a file into the app or select it from your computer. Popular audio formats are supported.",
+        stepTwo: "02 / PROCESS",
+        stepTwoTitle: "Choose what you need",
+        stepTwoCopy: "Separate stems, transcribe notes, create a karaoke mix, or remove the guitar part.",
+        stepThree: "03 / RESULT",
+        stepThreeTitle: "Listen and export",
+        stepThreeCopy: "Adjust tracks in the mixer, create tablature, and save the results to the project folder.",
+        downloadEyebrow: "StemBreather for Windows",
+        downloadTitle: "Ready to hear your recording differently?",
+        downloadButton: "Download the EXE",
+        downloadStatus: "Download link coming soon",
+        footerTagline: "Audio tools for working with recordings",
+        footerUse: "For non-commercial use only",
+        metaTitle: "StemBreather — Audio Stems, MIDI and Guitar Tabs",
+        metaDescription: "Separate audio into stems, transcribe notes to MIDI, create guitar tablature, karaoke, and guitar backing tracks with StemBreather for Windows.",
+        ogDescription: "Separate audio into stems, transcribe notes, create tablature, and mix tracks in this Windows app.",
+        ogLocale: "en_US"
+      }
+    };
+
     const menuButton = document.querySelector(".menu-toggle");
     const navLinks = document.querySelector(".nav-links");
+    const structuredDataElement = document.querySelector('script[type="application/ld+json"]');
+    const structuredData = JSON.parse(structuredDataElement.textContent);
+    let currentLanguage = "ru";
+
+    function setLanguage(language) {
+      const text = translations[language];
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.title = text.metaTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = text[element.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        element.setAttribute("aria-label", text[element.dataset.i18nAria]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        element.setAttribute("alt", text[element.dataset.i18nAlt]);
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+
+      document.querySelector('meta[name="description"]').content = text.metaDescription;
+      document.querySelector('meta[property="og:locale"]').content = text.ogLocale;
+      document.querySelector('meta[property="og:title"]').content = text.metaTitle;
+      document.querySelector('meta[property="og:description"]').content = text.ogDescription;
+      document.querySelector('meta[property="og:image:alt"]').content = text.screenshotAlt;
+      document.querySelector('meta[name="twitter:title"]').content = text.metaTitle;
+      document.querySelector('meta[name="twitter:description"]').content = text.ogDescription;
+      structuredData.inLanguage = language;
+      structuredData.description = text.metaDescription;
+      structuredDataElement.textContent = JSON.stringify(structuredData, null, 2);
+
+      const menuIsOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-label", text[menuIsOpen ? "menuClose" : "menuOpen"]);
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
 
     menuButton.addEventListener("click", () => {
       const isOpen = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Открыть меню" : "Закрыть меню");
+      menuButton.setAttribute("aria-label", translations[currentLanguage][isOpen ? "menuOpen" : "menuClose"]);
       navLinks.classList.toggle("is-open", !isOpen);
     });
 
     navLinks.addEventListener("click", (event) => {
       if (event.target.closest("a")) {
         menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Открыть меню");
+        menuButton.setAttribute("aria-label", translations[currentLanguage].menuOpen);
         navLinks.classList.remove("is-open");
       }
     });
 
+    setLanguage("ru");
     document.querySelector("#year").textContent = new Date().getFullYear();
   </script>
 </body>
