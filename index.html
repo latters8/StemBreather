@@ -94,7 +94,9 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; letter-spacing: -.5px; }
     .brand img { width: 35px; height: 35px; }
-    .brand span { color: var(--mint-bright); }
+    .brand-wordmark { display: inline-flex; gap: 0; }
+    .brand-stem { color: var(--mint); }
+    .brand-breather { color: var(--text); }
     .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; font-weight: 600; }
     .nav-links a { transition: color .18s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--mint-bright); }
@@ -273,7 +275,7 @@
     <nav class="nav wrap" aria-label="Основная навигация" data-i18n-aria="navLabel">
       <a class="brand" href="#" aria-label="StemBreather — на главную" data-i18n-aria="homeLabel">
         <img src="icon-mark.png" alt="">
-        <span>Stem</span>Breather
+        <span class="brand-wordmark"><span class="brand-stem">Stem</span><span class="brand-breather">Breather</span></span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -418,7 +420,7 @@
     <div class="footer-inner wrap">
       <a class="brand" href="#" aria-label="StemBreather — на главную" data-i18n-aria="homeLabel">
         <img src="icon-mark.png" alt="">
-        <span>Stem</span>Breather
+        <span class="brand-wordmark"><span class="brand-stem">Stem</span><span class="brand-breather">Breather</span></span>
       </a>
       <div class="footer-meta">
         <span data-i18n="footerTagline">Приложение для работы с записями</span>
